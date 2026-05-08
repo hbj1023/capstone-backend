@@ -151,7 +151,7 @@ func pocketBaseRequest(
 
 	req.Header.Set("Content-Type", "application/json")
 	if authToken != "" {
-		req.Header.Set("Authorization", authToken)
+		req.Header.Set("Authorization", "Bearer "+authToken)
 	}
 
 	resp, err := pocketBaseHTTPClient.Do(req)
@@ -217,6 +217,14 @@ func hasEmailAlreadyExistsError(data map[string]interface{}) bool {
 
 func pocketBaseRecordsURL() string {
 	return fmt.Sprintf("%s/api/collections/%s/records", pocketBaseURL(), usersCollection)
+}
+
+func pocketBaseCollectionURL(collection string) string {
+	return fmt.Sprintf("%s/api/collections/%s/records", pocketBaseURL(), collection)
+}
+
+func pocketBaseRecordURL(collection string, id string) string {
+	return fmt.Sprintf("%s/api/collections/%s/records/%s", pocketBaseURL(), collection, id)
 }
 
 func pocketBaseAuthWithPasswordURL() string {

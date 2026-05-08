@@ -12,6 +12,7 @@ func main() {
 	mux.HandleFunc("/register", registerHandler)
 	mux.HandleFunc("/login", loginHandler)
 	mux.HandleFunc("/main", mainHandler)
+	mux.HandleFunc("/steps/sync", stepSyncHandler)
 
 	addr := ":8080"
 	log.Printf("server started on %s", addr)
